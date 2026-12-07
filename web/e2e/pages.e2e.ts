@@ -4,6 +4,8 @@ import { expect, test, type Page } from '@playwright/test'
 test.beforeEach(async ({ page }) => {
   await page.route('**/gc.zgo.at/**', (route) => route.abort())
   await page.route('**/*.goatcounter.com/**', (route) => route.abort())
+  // Keep the smoke tests independent of the external font stylesheet.
+  await page.route('https://fonts.googleapis.com/**', (route) => route.abort())
   // Live air quality: a fixed answer, so tests don't depend on Open-Meteo.
   await page.route('**/air-quality-api.open-meteo.com/**', (route) =>
     route.fulfill({
@@ -53,6 +55,16 @@ test('Explorer draws a chart for the water balance (extra data file)', async ({ 
   const errors = watchErrors(page)
   await page.goto('/#/explore?c=warszawa&m=water_balance')
   await expect(page.getByText(/Trend 1951–2025/)).toBeVisible()
+  await expect(page.locator('.js-plotly-plot').first()).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('Ożarów Mazowiecki opens from the map ranking and draws a chart', async ({ page }) => {
+  const errors = watchErrors(page)
+  await page.goto('/#/map')
+  await page.getByRole('link', { name: 'Ożarów Mazowiecki', exact: true }).click()
+  await expect(page).toHaveURL(/#\/explore\?c=ozarow-mazowiecki/)
+  await expect(page.locator('.chip').getByText('Ożarów Mazowiecki')).toBeVisible()
   await expect(page.locator('.js-plotly-plot').first()).toBeVisible()
   expect(errors).toEqual([])
 })

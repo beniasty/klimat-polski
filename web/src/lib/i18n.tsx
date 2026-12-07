@@ -5,7 +5,7 @@ const KEY = 'klimat-lang'
 
 const pl = {
   'site.title': 'Klimat Polski',
-  'site.subtitle': '1951–2025, miasta wojewódzkie',
+  'site.subtitle': '1951–2025, polskie miasta',
   'nav.overview': 'Przegląd',
   'nav.month': 'Miesiąc i rok',
   'nav.explore': 'Eksplorator',
@@ -352,7 +352,7 @@ const pl = {
   'about.title': 'O danych i metodzie',
   'about.body': [
     'Dane dzienne pochodzą z Open-Meteo Historical Weather API (reanaliza ERA5 / ERA5-Land, licencja CC BY 4.0). Reanaliza to model pogody dopasowany do historycznych pomiarów: jest kompletna i spójna w czasie, ale wartości są nieco wygładzone względem pojedynczej stacji IMGW. Najbardziej dotyczy to opadów, bo deszcz bywa bardzo lokalny.',
-    'Każde miasto to jeden punkt siatki modelu (ok. 25 km). „Polska” oznacza średnią z 18 miast wojewódzkich. Norma klimatyczna to średnia z lat 1961–1990. Trendy liczone są metodą najmniejszych kwadratów i podawane na dekadę.',
+    'Każde miasto to jeden punkt siatki modelu (ok. 25 km). „Polska” oznacza średnią z miast uwzględnionych w serwisie. Norma klimatyczna to średnia z lat 1961–1990. Trendy liczone są metodą najmniejszych kwadratów i podawane na dekadę.',
     'Statystyki roczne liczone są tylko dla pełnych okresów (1951–2025). Rok 2026 jest dostępny w zakładce „Twój dzień”, do dnia {last}.',
     'Pory roku termiczne: średnią dobową wygładzamy 7-dniową średnią kroczącą. Zima < 0 °C, lato > 15 °C, okres wegetacyjny ≥ 5 °C. Początek wiosny i lata to pierwszy dzień 10-dniowego okresu powyżej progu.',
   ],
@@ -374,7 +374,7 @@ type Dict = { [K in Key]: (typeof pl)[K] extends readonly string[] ? readonly st
 
 const en: Dict = {
   'site.title': 'Poland’s Climate',
-  'site.subtitle': '1951–2025, regional capitals',
+  'site.subtitle': '1951–2025, Polish cities',
   'nav.overview': 'Overview',
   'nav.month': 'Month & year',
   'nav.explore': 'Explorer',
@@ -705,7 +705,7 @@ const en: Dict = {
   'about.title': 'About the data and method',
   'about.body': [
     'Daily data come from the Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, CC BY 4.0). A reanalysis is a weather model fitted to historical observations: complete and consistent over time, but slightly smoother than a single weather station. This matters most for precipitation, which can be very local.',
-    'Each city is one model grid point (about 25 km). “Poland” means the mean of the 18 regional capitals. The climate normal is the 1961–1990 mean. Trends are least-squares fits, shown per decade.',
+    'Each city is one model grid point (about 25 km). “Poland” means the mean of the cities covered by the website. The climate normal is the 1961–1990 mean. Trends are least-squares fits, shown per decade.',
     'Yearly statistics use complete periods only (1951–2025). 2026 is available in “Your day”, up to {last}.',
     'Thermal seasons: the daily mean is smoothed with a 7-day moving average. Winter < 0 °C, summer > 15 °C, growing season ≥ 5 °C. Spring and summer start on the first day of a 10-day spell above the threshold.',
   ],

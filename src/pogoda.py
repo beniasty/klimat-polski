@@ -22,7 +22,7 @@ END_DATE = "2025-12-31"
 # Reference period used by climatologists (WMO "old normal").
 BASELINE = (1961, 1990)
 
-# All 18 voivodeship capitals (two voivodeships have two seats each).
+# Voivodeship capitals and additional cities covered by the website.
 ALL_CITIES = {
     "Warszawa": (52.23, 21.01),
     "Kraków": (50.06, 19.94),
@@ -42,6 +42,7 @@ ALL_CITIES = {
     "Opole": (50.67, 17.93),
     "Zielona Góra": (51.94, 15.51),
     "Gorzów Wielkopolski": (52.73, 15.24),
+    "Ożarów Mazowiecki": (52.21039, 20.79716),
 }
 
 # The five cities analysed in the notebook and the static report.
