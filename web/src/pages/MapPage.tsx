@@ -19,7 +19,7 @@ export default function MapPage() {
   const summary = useAsync(loadSummary, 'summary')
   return (
     <>
-      <PageHead title={t('map.title')} intro={t('map.intro', { n: meta.data?.cities.length ?? 19 })} />
+      <PageHead title={t('map.title')} intro={t('map.intro', { n: meta.data?.cities.length ?? 20 })} />
       <Ready loading={meta.loading || summary.loading} error={meta.error ?? summary.error}>
         {() => <Content meta={meta.data!} summary={summary.data!} />}
       </Ready>

@@ -43,6 +43,7 @@ ALL_CITIES = {
     "Zielona Góra": (51.94, 15.51),
     "Gorzów Wielkopolski": (52.73, 15.24),
     "Ożarów Mazowiecki": (52.21039, 20.79716),
+    "Krosno": (49.68866, 21.77058),
 }
 
 # The five cities analysed in the notebook and the static report.
