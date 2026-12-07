@@ -1,4 +1,4 @@
-"""Download 1951–2025 daily data for all 18 voivodeship capitals (cached).
+"""Download 1951–2025 daily data for all cities covered by the website (cached).
 
 Run:  uv run python scripts/fetch_all_cities.py           # base variables -> data/raw/
       uv run python scripts/fetch_all_cities.py --extra   # ET0 + sunshine -> data/raw/extra/

@@ -32,6 +32,10 @@ export function PolandMap({ meta, values, format, scale, legendLow, legendHigh, 
           const v = values[c.id]
           const fill = v === null || v === undefined ? 'var(--muted)' : scale.color(v)
           const isSel = selected === c.id
+          // Nearby cities need separate hit areas, even when their default markers would overlap.
+          const hitRadius = meta.cities.reduce((radius, other) =>
+            other === c ? radius : Math.min(radius, Math.hypot(other.x - c.x, other.y - c.y) / 2), 22)
+          const dotRadius = Math.min(isSel ? 12 : 10, Math.max(1, hitRadius - 1.25))
           return (
             <g
               key={c.id}
@@ -47,8 +51,8 @@ export function PolandMap({ meta, values, format, scale, legendLow, legendHigh, 
               onClick={() => onSelect?.(c.id)}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelect?.(c.id)}
             >
-              <circle r={22} className="map-hit" />
-              <circle r={isSel ? 12 : 10} fill={fill} className="map-dot" />
+              <circle r={hitRadius} className="map-hit" />
+              <circle r={dotRadius} fill={fill} className="map-dot" />
               <text x={leftLabel.has(c.id) ? -14 : 14} y={5} textAnchor={leftLabel.has(c.id) ? 'end' : 'start'} className="map-value">
                 {format(v ?? null)}
               </text>

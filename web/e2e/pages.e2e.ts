@@ -57,6 +57,16 @@ test('Explorer draws a chart for the water balance (extra data file)', async ({ 
   expect(errors).toEqual([])
 })
 
+test('Ożarów Mazowiecki opens from the map ranking and draws a chart', async ({ page }) => {
+  const errors = watchErrors(page)
+  await page.goto('/#/map')
+  await page.getByRole('link', { name: 'Ożarów Mazowiecki', exact: true }).click()
+  await expect(page).toHaveURL(/#\/explore\?c=ozarow-mazowiecki/)
+  await expect(page.locator('.chip').getByText('Ożarów Mazowiecki')).toBeVisible()
+  await expect(page.locator('.js-plotly-plot').first()).toBeVisible()
+  expect(errors).toEqual([])
+})
+
 test('language switch changes the interface to English', async ({ page }) => {
   await page.goto('/#/about')
   await page.getByRole('button', { name: 'EN', exact: true }).click()

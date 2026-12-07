@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-25",
+ "generated": "2026-12-07",
  "firstDate": "1951-01-01",
  "lastDate": "2026-10-23",
  "fullYears": [
@@ -154,6 +154,14 @@
    "lon": 15.24,
    "x": 77.7,
    "y": 225.8
+  },
+  {
+   "id": "ozarow-mazowiecki",
+   "name": "Ożarów Mazowiecki",
+   "lat": 52.21039,
+   "lon": 20.79716,
+   "x": 419.8,
+   "y": 277.8
   }
  ],
  "map": {
