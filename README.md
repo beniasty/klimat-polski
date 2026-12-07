@@ -1,6 +1,6 @@
 # Poland’s Climate 1951–2025 · Klimat Polski
 
-How has the climate changed in 18 regional capitals and Ożarów Mazowiecki over the last 75 years?
+How has the climate changed in 18 regional capitals, Ożarów Mazowiecki and Krosno over the last 75 years?
 An interactive website plus a step-by-step data analysis in Python.
 
 **Live site:** https://beniasty.github.io/klimat-polski/ (Polish / English)
