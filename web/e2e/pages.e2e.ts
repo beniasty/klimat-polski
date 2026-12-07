@@ -4,6 +4,8 @@ import { expect, test, type Page } from '@playwright/test'
 test.beforeEach(async ({ page }) => {
   await page.route('**/gc.zgo.at/**', (route) => route.abort())
   await page.route('**/*.goatcounter.com/**', (route) => route.abort())
+  // Keep the smoke tests independent of the external font stylesheet.
+  await page.route('https://fonts.googleapis.com/**', (route) => route.abort())
   // Live air quality: a fixed answer, so tests don't depend on Open-Meteo.
   await page.route('**/air-quality-api.open-meteo.com/**', (route) =>
     route.fulfill({
